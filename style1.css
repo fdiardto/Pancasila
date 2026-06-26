@@ -1,0 +1,105 @@
+/* --- Root Variables untuk Konsistensi Warna --- */
+:root {
+    --merah-bendera: #ce1126;
+    --merah-gelap: #8b0000;
+    --emas-pancasila: #b8860b;
+    --putih-tulang: #fdfcf5;
+}
+
+/* --- Pengaturan Body --- */
+body {
+    /* Menggunakan pattern kamu, namun ditumpuk dengan gradasi agar teks lebih terbaca */
+    background: linear-gradient(rgba(253, 252, 245, 0.9), rgba(253, 252, 245, 0.9)), 
+                url('image/pattern.JPG');
+    background-repeat: repeat;
+    background-position: left top;
+    background-attachment: fixed;
+    
+    font-family: Georgia, "Times New Roman", Times, serif;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container Utama (Tambahkan div ini di HTML jika belum ada) */
+.pancasila-wrapper {
+    max-width: 850px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-top: 8px solid var(--merah-gelap);
+}
+
+/* --- Judul Utama --- */
+h1 {
+    background-color: var(--merah-gelap); /* Merah lebih khidmat */
+    text-align: center;
+    color: white;
+    padding: 20px;
+    border-radius: 50px; /* Lebih membulat/pill shape */
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+    margin-bottom: 30px;
+}
+
+/* --- Sub-Judul (Pancasila) --- */
+h2 {
+    margin-left: 0; /* Ubah ke tengah agar simetris dengan H1 */
+    text-align: center;
+    color: var(--emas-pancasila);
+    font-size: 48px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* --- Elemen Gambar Garuda --- */
+.logo-garuda {
+    display: block;
+    margin: 0 auto 40px auto;
+    width: 220px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    transition: 0.3s;
+}
+
+.logo-garuda:hover {
+    transform: scale(1.05);
+}
+
+/* --- Daftar Sila --- */
+ol {
+    padding: 0;
+    list-style-position: inside;
+}
+
+li {
+    margin-bottom: 20px;
+    margin-left: 0; /* Reset agar bisa diatur paddingnya */
+    color: #2c3e50;
+    font-size: 22px;
+    line-height: 1.6;
+    padding: 15px 25px;
+    background: rgba(184, 134, 11, 0.05); /* Background emas transparan tipis */
+    border-left: 5px solid var(--merah-bendera);
+    border-radius: 0 15px 15px 0;
+    transition: all 0.3s ease;
+}
+
+/* Efek interaktif saat mouse diarahkan ke sila */
+li:hover {
+    background: rgba(184, 134, 11, 0.1);
+    transform: translateX(10px);
+    color: var(--merah-gelap);
+}
+
+/* Merapikan tampilan di layar HP */
+@media (max-width: 600px) {
+    h2 { font-size: 36px; }
+    li { font-size: 18px; }
+    .pancasila-wrapper { padding: 20px; }
+}
